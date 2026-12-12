@@ -8,4 +8,9 @@ return {
       separator_style = "slope",
     },
   },
+  config = function(_, opts)
+    -- Use Catppuccin's bufferline component so tabs follow the retuned palette
+    opts.highlights = require("catppuccin.special.bufferline").get_theme()
+    require("bufferline").setup(opts)
+  end,
 }
