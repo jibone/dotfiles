@@ -219,7 +219,7 @@ plugins/          # Item scripts
 - Tmux prefix is remapped to `Ctrl-s`
 - Window management is handled by yabai + skhd (bsp layout)
 - Herdr's `config.toml` is symlinked at file level (its config dir also holds runtime state like sockets and logs), while `herdr-nvim/` is symlinked as a whole directory
-- Color scheme: Tokyo Night / Catppuccin Mocha / Purple scheme
+- Color scheme: Cybrpnk (Neovim, via Catppuccin Mocha palette) / Tokyo Night / Purple scheme
 
 ## Version Info
 
