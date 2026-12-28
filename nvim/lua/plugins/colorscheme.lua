@@ -80,6 +80,18 @@ return {
       },
     })
 
-    vim.cmd.colorscheme("catppuccin-mocha")
+    -- Startup colorscheme lives in blood-theme.lua; keep Catppuccin available
+    -- so it can still be selected from the theme picker.
+    vim.api.nvim_create_user_command("Theme", function()
+      vim.ui.select({ "blood", "hemo", "catppuccin-mocha" }, {
+        prompt = "Colorscheme",
+      }, function(choice)
+        if choice then
+          vim.cmd.colorscheme(choice)
+        end
+      end)
+    end, { desc = "Select colorscheme" })
+
+    vim.keymap.set("n", "<leader>ct", "<cmd>Theme<cr>", { desc = "Select colorscheme" })
   end,
 }
