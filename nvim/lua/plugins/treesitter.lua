@@ -15,10 +15,22 @@ return {
 
 		local config = require("nvim-treesitter.configs")
 
+		local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+		parser_config.blood = {
+			install_info = {
+				url = "https://github.com/anomalyco/tree-sitter-blood",
+				branch = "main",
+				files = { "src/parser.c", "src/scanner.c" },
+				generate_requires_npm = false,
+				requires_generate_from_grammar = false,
+			},
+			filetype = "blood",
+		}
+
 		config.setup({
 			auto_install = true,
 			highlight = { enable = true },
-			indent = { enable = true, disable = { "yaml", "ruby" } },
+			indent = { enable = true, disable = { "yaml", "ruby", "blood" } },
 			autotag = { enable = true },
 			endwise = { enable = true },
 		})

@@ -41,6 +41,7 @@ return {
 			vim.lsp.enable("cssls")
 			vim.lsp.enable("tailwindcss")
 			vim.lsp.enable("ts_ls")
+			vim.lsp.enable("eslint")
 			vim.lsp.enable("ruby_lsp")
 			vim.lsp.enable("gopls")
 			vim.lsp.enable("marksman")
@@ -74,6 +75,10 @@ return {
 					"vue",
 				},
 				root_markers = { "package.json", "tsconfig.json", "jsconfig.json", ".git" },
+			}
+
+			vim.lsp.config.eslint = {
+				capabilities = capabilities,
 			}
 
 			vim.lsp.config.ruby_lsp = {
@@ -118,7 +123,9 @@ return {
 					vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 					vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, opts)
 					vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, opts)
-					vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, opts)
+					vim.keymap.set("n", "<leader>gf", function()
+						require("conform").format({ lsp_fallback = true })
+					end, opts)
 					vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
 					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 					vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
